@@ -1,0 +1,25 @@
+# OS & IDE
+.DS_Store
+.vscode/
+.idea/
+
+# Python caches & packaging
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+
+# Virtual environments
+.venv/
+venv/
+
+# Local runtime state, databases, live runs & secrets
+data/
+runs/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+.env
+.env.*

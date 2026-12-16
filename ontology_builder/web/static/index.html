@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OntologyBuilder — 本体架构师</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="pill">
+        <span class="dot-live"></span>
+        <span>本体架构师</span>
+        <span id="project-meta" class="pill-meta">就绪</span>
+      </div>
+      <div class="seg-pill">
+        <button id="mode-chat" class="active" onclick="switchMode('chat')">对话建模</button>
+        <button id="mode-review" onclick="switchMode('review')">本体审阅</button>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <button id="run-plan-btn" class="pill" onclick="runVerbPlan()">按动作清单构建</button>
+      <button class="pill" onclick="togglePop('pop-diag')">质量指标</button>
+      <button class="pill" onclick="createNewProject()">新项目</button>
+      <button class="pill" onclick="exportOntology()">导出 JSON</button>
+    </div>
+  </header>
+
+  <div id="pop-diag" class="popover" hidden>
+    <h4><span>本体质量指标</span><button onclick="closePops()">✕</button></h4>
+    <div class="pop-row"><span>静态 Lint</span><b id="diag-lint">-</b></div>
+    <div class="pop-row"><span>Schema 膨胀率</span><b id="diag-bloat">-</b></div>
+    <div class="pop-row"><span>归属挂载率</span><b id="diag-own">-</b></div>
+    <div class="pop-row"><span>SOP 段落 / 工具</span><b id="diag-docs">0 / 0</b></div>
+    <button class="pop-btn soft" onclick="exportOntology()">下载 ontology.json</button>
+  </div>
+
+  <main class="stage">
+    <section id="view-chat" class="mode-view active">
+      <div id="empty-hero" class="empty-hero">
+        <div class="orb"></div>
+        <h1>上传 SOP 或工具源码，构建可执行本体</h1>
+      </div>
+      <div id="chat-list" class="chat-list" hidden></div>
+    </section>
+
+    <section id="view-review" class="mode-view">
+      <div class="review-card">
+        <div class="review-head">
+          <h3 id="review-title">本体审阅</h3>
+          <div class="mini-tabs">
+            <button class="active" onclick="switchReviewTab('graph', this)">关系图谱</button>
+            <button onclick="switchReviewTab('rules', this)">动作与规则</button>
+            <button onclick="switchReviewTab('json', this)">JSON</button>
+          </div>
+        </div>
+        <div id="review-graph" class="graph-box"></div>
+        <div id="review-rules" hidden></div>
+        <div id="review-json" hidden><pre id="json-pre" class="json-pre"></pre></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="composer-wrap">
+    <div id="file-tray" class="file-tray"></div>
+    <div class="composer">
+      <input id="file-input" type="file" multiple accept=".pdf,.md,.txt,.json,.py" hidden onchange="uploadFiles(this.files)" />
+      <button class="circle-btn" title="上传 PDF / MD / TXT / JSON / PY" onclick="document.getElementById('file-input').click()">文档</button>
+      <div class="input-capsule">
+        <input id="msg-input" type="text" placeholder="输入建模指令..." onkeydown="handleComposerKey(event)" />
+        <button id="send-btn" class="send-circle" onclick="sendMessage()">↑</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

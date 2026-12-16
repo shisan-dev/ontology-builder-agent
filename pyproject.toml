@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ontology-builder-agent"
+version = "0.1.0"
+description = "Lightweight Executable-Ontology Building Agent with Native ReAct Loop, Hybrid Retrieval (BM25 + Embedding RRF), and FastMCP"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2,<3",
+    "fastapi>=0.115,<1",
+    "uvicorn>=0.30,<1",
+    "python-multipart>=0.0.9",
+    "pypdf>=5,<8",
+    "mcp>=1,<2",
+    "openai>=1.40,<4",
+    "httpx>=0.27,<1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "httpx>=0.27,<1"]
+
+[project.scripts]
+ontology-builder-web = "ontology_builder.web.app:main"
+ontology-builder-mcp = "ontology_builder.mcp.server:main"
+ontology-builder-eval = "ontology_builder.harness.evaluator:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["ontology_builder*"]
+namespaces = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"
